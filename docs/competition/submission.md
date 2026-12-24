@@ -160,6 +160,6 @@
 | 每次提交跑 lint / type / test / build | `.github/workflows/ci.yml` | 已配置 |
 | 文档站构建并部署 GitHub Pages | `.github/workflows/docs.yml` | 已配置 |
 | 版本 tag 自动构建并创建 GitHub Release | `.github/workflows/release.yml` | 已配置 |
-| main 自动镜像到魔搭模型仓库 | `.github/workflows/modelscope-sync.yml` | 已配置（需 `MODELSCOPE_TOKEN` secret） |
+| main 自动镜像到魔搭模型仓库 | `.github/workflows/modelscope-sync.yml` | 已配置；未配置可写权限的 `MODELSCOPE_TOKEN` secret 时优雅跳过 |
 | 依赖更新 PR | `.github/dependabot.yml` | 已配置 |
 | ModelScope 数据集 / 创空间 | 由后续阶段创建并持续更新 | 待办 |

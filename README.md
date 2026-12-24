@@ -76,7 +76,7 @@ docs/team/             分工与报名模板（不含真实个人数据）
 | `CI` | push main、PR、手动 | ruff、mypy、pytest（Ubuntu / Windows × Python 3.11–3.13）、构建 sdist/wheel、mkdocs strict |
 | `Docs` | main 改动 docs / mkdocs.yml | `mkdocs build --strict` 并部署到 GitHub Pages |
 | `Release` | 推送 `v*.*.*` tag | 测试 + 构建 + `twine check` + 创建 GitHub Release 并附产物 |
-| `ModelScope Sync` | push main、手动 | 把 main 镜像到魔搭模型仓库（需要 `MODELSCOPE_TOKEN` secret） |
+| `ModelScope Sync` | push main、手动 | 把 main 镜像到魔搭模型仓库；未配置 `MODELSCOPE_TOKEN` secret 时优雅跳过（不失败） |
 | Dependabot | 每周 | pip 与 GitHub Actions 依赖更新 PR |
 
 ## 数据与许可

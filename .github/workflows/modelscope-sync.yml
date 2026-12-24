@@ -25,8 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${MODELSCOPE_TOKEN:-}" ]; then
-            echo "::error::MODELSCOPE_TOKEN secret is not configured"
-            exit 1
+            echo "::notice title=ModelScope Sync skipped::MODELSCOPE_TOKEN is not configured; the GitHub repo remains the source of truth."
+            exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
