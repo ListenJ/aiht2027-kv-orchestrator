@@ -1,8 +1,8 @@
-site_name: Agentic KV-Sim
-site_description: AIHT 2027 Track 3.2 — agentic traces, replay and offline KV-cache simulation
-site_url: https://listenj.github.io/aiht2027-kvsim/
-repo_url: https://github.com/ListenJ/aiht2027-kvsim
-repo_name: ListenJ/aiht2027-kvsim
+site_name: AIHT 2027 · Track 3.1 KV Orchestrator
+site_description: Session-aware KV Cache orchestration for SGLang — AIHT 2027 Track 3.1 (registration under review)
+site_url: https://listenj.github.io/aiht2027-kv-orchestrator/
+repo_url: https://github.com/ListenJ/aiht2027-kv-orchestrator
+repo_name: ListenJ/aiht2027-kv-orchestrator
 edit_uri: edit/main/docs/
 docs_dir: docs
 strict: true
@@ -39,13 +39,13 @@ nav:
       - 可用资源地图: competition/resources.md
       - 来源与核验: competition/sources.md
   - 项目:
-      - 选型 ADR：3.2: adr/0001-track-3.2.md
-      - 3.2 初步提案: project/proposal-3.2.md
-      - 技术架构: project/architecture.md
+      - 选型 ADR：3.1: adr/0001-track-3.1.md
+      - 3.1 报名提案与理解: project/proposal-3.1.md
+      - 技术预案: project/architecture.md
       - 路线图: project/roadmap.md
       - 基础设施状态: project/infrastructure-status.md
       - 团队分工: team/roles.md
-      - 报名信息模板: team/registration-form-template.md
+      - 报名状态: team/registration-status.md
 
 markdown_extensions:
   - admonition

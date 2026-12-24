@@ -106,16 +106,18 @@
 
 ## 3. 基础设施与开发工具（本仓库）
 
-- GitHub 仓库 + Actions（CI / Docs / Release / ModelScope 镜像）；
+- GitHub 仓库 `ListenJ/aiht2027-kv-orchestrator` + Actions（CI / Docs / Release / ModelScope Sync）；
 - GitHub Pages 文档站；
-- 魔搭模型仓库镜像（同一 README + 代码）；
-- 后续：魔搭数据集（trace）、创空间（交互 Demo）；
-- 本地：Python 3.11+，`pip` / `venv`；CPU 上即可跑 trace 与仿真单元测试。
+- 魔搭模型仓库镜像（**待创建**，目标 `dandelion154/aiht2027-kv-orchestrator`）；
+- 后续（审核通过后）：按 3.1 交付需要创建魔搭模型 / 数据集 / 笔记本或创空间；
+- 本地：Python 3.11+，`pip` / `venv`；当前只有占位 CLI，CPU 上仅跑文档 / 占位测试。
 
-## 4. 资源策略建议（3.2）
+## 4. 资源策略建议（3.1）
 
-1. **先用公开 CPU 资源做出可测的 v0**：trace 格式 + 统计 + 回放 + LRU 仿真器；
-2. 需要真实 server 对账时，申请 GPU / 推理环境（SGLang 服务、小模型、1–2 节点即可起步）；
+1. **先离线再真机**：审核通过后，优先用 SGLang HiSim 做会话感知编排的离线验证；
+2. **真机对账**：需要 SGLang 服务（GPU）、缓存配额与 L3 存储配置；开题时向 Mentor 确认最小实验条件；
 3. 官方算力 / Token 的申请方式未公布前，不把计划押在未确认的额度上；
-4. 用模型仓库 + 数据集仓库 + GitHub 双索引，降低评委复现成本；
-5. 一切实验保持 seed / 版本 / 配置可追溯，别让“资源不足”变成“结果不可复现”。
+4. 在 3.1 题面资源基础上，先复用 AgentX Weka 轨迹、`sgl-router`、
+   `sgl-kv-orchestrator` 与 SGLang Linker Mode 文档，不重复造轮子；
+5. 一切实验保持 seed / 版本 / 配置 / 上游 commit 可追溯，别让“资源不足”变成“结果不可复现”；
+6. 审核完成前不使用 GPU 资源、不跑实验。

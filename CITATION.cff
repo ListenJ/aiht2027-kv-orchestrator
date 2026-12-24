@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use Agentic KV-Sim in academic work, please cite it."
-title: "Agentic KV-Sim: trace, replay and offline KV-cache simulation for agentic workloads"
+message: "If you use this project in academic work, please cite it."
+title: "AIHT 2027 Track 3.1: session-aware KV Cache orchestration for SGLang (bootstrap)"
 type: software
-repository-code: "https://github.com/ListenJ/aiht2027-kvsim"
-url: "https://listenj.github.io/aiht2027-kvsim/"
+repository-code: "https://github.com/ListenJ/aiht2027-kv-orchestrator"
+url: "https://listenj.github.io/aiht2027-kv-orchestrator/"
 license: Apache-2.0
-version: 0.1.1
+version: 0.2.0
 date-released: "2026-12-24"
 authors:
   - name: "AIHT 2027 Team"

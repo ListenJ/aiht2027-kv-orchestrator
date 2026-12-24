@@ -3,15 +3,15 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentic-kvsim"
+name = "aiht2027-kv-orchestrator"
 dynamic = ["version"]
-description = "Agentic trace, replay and offline KV-cache simulation for AIHT 2027 Track 3.2"
+description = "AIHT 2027 Track 3.1 - session-aware KV Cache orchestration for SGLang (registration under review)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "AIHT 2027 Team" }]
-keywords = ["agentic", "kv-cache", "llm-serving", "simulation", "sglang", "aiht2027"]
+keywords = ["aiht2027", "kv-cache", "llm-serving", "sglang", "sgl-router", "orchestration", "session-aware"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
@@ -40,25 +40,24 @@ docs = [
 ]
 
 [project.scripts]
-kvsim = "agentic_kvsim.cli:main"
+kvorch = "aiht2027_kv_orchestrator.cli:main"
 
 [project.urls]
-Homepage = "https://listenj.github.io/aiht2027-kvsim/"
-Documentation = "https://listenj.github.io/aiht2027-kvsim/"
-Repository = "https://github.com/ListenJ/aiht2027-kvsim"
-Issues = "https://github.com/ListenJ/aiht2027-kvsim/issues"
+Homepage = "https://listenj.github.io/aiht2027-kv-orchestrator/"
+Documentation = "https://listenj.github.io/aiht2027-kv-orchestrator/"
+Repository = "https://github.com/ListenJ/aiht2027-kv-orchestrator"
+Issues = "https://github.com/ListenJ/aiht2027-kv-orchestrator/issues"
 
 [tool.hatch.version]
-path = "src/agentic_kvsim/_version.py"
+path = "src/aiht2027_kv_orchestrator/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agentic_kvsim"]
+packages = ["src/aiht2027_kv_orchestrator"]
 
 [tool.hatch.build.targets.sdist]
 include = [
   "/src",
   "/tests",
-  "/examples",
   "/docs",
   "/README.md",
   "/LICENSE",
@@ -96,7 +95,7 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["agentic_kvsim"]
+source = ["aiht2027_kv_orchestrator"]
 
 [tool.coverage.report]
 show_missing = true

@@ -32,5 +32,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # ModelScope model repositories use the official token URL format and
           # their default branch is `master` (verified against public repos).
-          git remote add modelscope "https://oauth2:${MODELSCOPE_TOKEN}@modelscope.cn/models/dandelion154/aiht2027-kvsim.git"
+          git remote add modelscope "https://oauth2:${MODELSCOPE_TOKEN}@modelscope.cn/models/dandelion154/aiht2027-kv-orchestrator.git"
           git push --force modelscope HEAD:master

@@ -1,6 +1,7 @@
 # Contributing
 
-欢迎为 Agentic KV-Sim 提交 issue 或 PR。这个仓库同时是 AIHT 2027 课题 3.2 的参赛工作区。
+欢迎为 **AIHT 2027 课题 3.1（SGLang KV Orchestrator 会话感知 KV Cache 编排）** 提交 issue 或 PR。
+当前报名审核中，目标实现暂停；先只做文档、CI、仓库维护类改动。
 
 ## 开发流程
 
@@ -26,6 +27,8 @@
 - 不要提交大文件、模型权重、原始数据或任何 token / cookie / 个人隐私；
 - 数据与模型放魔搭 Hub，README / Card 里写清来源与许可。
 
+**审核通过前不提交策略实现、不创建 SGLang fork、不跑比赛实验。**
+
 ## 代码风格
 
 - Python 3.11+，stdlib 优先；
@@ -35,4 +38,4 @@
 
 ## 无真实个人数据
 
-`docs/team/registration-form-template.md` 只是空模板。真实手机号、微信号、邮箱不要进公开仓库。
+报名状态在 `docs/team/registration-status.md`。真实姓名、手机号、微信号、邮箱不要进公开仓库。

@@ -4,23 +4,36 @@
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-24
+## [0.2.0] - 2026-12-24
 
 ### Changed
 
-- ModelScope Sync：遵循官方 token URL 格式（`oauth2` + `modelscope.cn`），推送到默认分支 `master`；
-  未配置 `MODELSCOPE_TOKEN` 时优雅跳过
-- 文档明确标注魔搭镜像仓库尚待创建（当前令牌只读），不发布 404 链接
-- 新增基础设施状态页，记录已上线设施、分支保护与阻塞项
+- 按真实报名截图更正：**个人报名；主选 3.1（审核中）；备选 5.2（未送审）**
+- 仓库改名为 `aiht2027-kv-orchestrator`；文档站改为
+  `https://listenj.github.io/aiht2027-kv-orchestrator/`
+- 新增 3.1 报名提案与题目理解、技术预案、路线图、报名状态记录
+- 新增 ADR-0001（3.1 / 5.2、审核期暂停实现）
+- 代码包改为 `aiht2027_kv_orchestrator` 的最小占位包 + `kvorch status`；
+  **明确不实现目标，等审核通过后再开始**
+- ModelScope Sync 目标改为 `dandelion154/aiht2027-kv-orchestrator`
+- 移除旧 3.2 的 `agentic_kvsim` 代码、测试、提案、架构与路线图
+- 撤回错误的 3.2 / 3.5 选型声明
+
+### Removed
+
+- 旧 v0.1.x 的错课题发布与 tag（已从 GitHub Releases 删除；Git 历史保留）
+- 旧 `examples/mini_trace.json`
+
+## [0.1.1] - 2026-12-24
+
+> 历史记录：这是看到报名截图之前的探索性 bootstrap，按 3.2 误设，已被 0.2.0 取代。
+
+- ModelScope Sync：按官方 token URL 格式并推送到 `master`；未配置 secret 时跳过
+- 新增基础设施状态页
 
 ## [0.1.0] - 2026-12-24
 
-### Added
+> 历史记录：这是看到报名截图之前的探索性 bootstrap，按 3.2 误设，已被 0.2.0 取代。
 
 - 赛事调研：赛事总览、26 道课题速览、提交通道、资源地图、来源记录
-- 课题决策 ADR：主选 3.2、备选 3.5
-- 3.2 提案草稿、技术架构、路线图、团队分工与报名模板
-- Trace v0.1：dataclass、校验、加载、序列化、统计与 `kvsim` CLI
-- GitHub Actions：CI、Docs（Pages）、Release、ModelScope Sync；Dependabot
-- 文档站（MkDocs Material）
-- 分支保护：要求 lint / build 检查；Actions 默认 read-only 权限
+- 初始 CI、Docs、Release、Dependabot 与文档站

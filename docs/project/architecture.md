@@ -1,122 +1,103 @@
-# 技术架构（3.2 初始方案）
+# 技术预案：会话感知 KV Cache 编排（3.1）
 
-> 这是 bootstrap 阶段的技术设计，**不是已经实现的功能清单**。当前 v0.1 已实现 trace schema / 校验 /
-> 统计与 CLI；回放器、仿真器、真实 server 校准在路线图后续阶段交付。
+> **状态：未实现。** 报名审核中，按用户要求审核完成前不开始目标实现。
+> 本页只记录题目要求、约束与可能的验证路径，避免在开题前把猜测写成既定实现。
+>
+> 题目：[3.1 基于 SGLang KV Orchestrator 的会话感知 KV Cache 编排](https://modelscope.cn/active/AIHT2027?topic=3.1)
 
-## 1. 目标与非目标
+## 1. 问题定义
 
-**目标**：给出一个纯 CPU、可复现、可与真实 SGLang 对账的 Agentic KV Cache 研究工具：
+多轮 Agent 会话反复带着长历史回来。GPU 显存（L1）放不下所有会话的 KV 时，KV 需要换出到外部存储（L3）；
+下一轮到达前再读回。调度层如果“该保留的换走、该预取的读晚、预取太多造成 L3 拥塞”，
+就会让下一轮的 TTFT 变差，并浪费带宽。
 
-1. 统一、版本化的 Agentic trace 格式（以 SGLang `agentic-trace` 为基，扩展时间 / 会话字段）；
-2. 闭环回放器：上一轮返回后再发下一轮，保证回放端与 server 端 token 历史一致；
-3. 离线 KV 仿真器：至少 LRU / SLRU / TLRU / Priority，page 对齐、共享前缀、逐出时机都可配置；
-4. 误差评估：对“策略 × 容量”逐组合计算命中率误差，输出可复核的报告。
+3.1 要做的是：在 `sgl-router` 与 `sgl-kv-orchestrator` 里，基于 **HiCache Linker Mode**，
+按会话状态决定每段 KV：
 
-**非目标（bootstrap 阶段）**：不试图在 v0.1 就复现 SGLang 的全部 radix cache 语义；不承诺没有真实
-server 校准的数字。仿真精度是工程问题，必须由对账实验证明。
+| 动作 | 含义 | 预期作用 |
+|---|---|---|
+| **keep** | 保留在 L1 | 下一轮命中快，但占用 L1 |
+| **evict / offload** | 从 L1 换出到 L3 | 释放 L1，但下一轮可能要读回 |
+| **prefetch** | 下一轮前从 L3 预取回 L1 | 隐藏 L3 延迟，但预取错误会浪费读取带宽 |
 
-## 2. 数据流
+**合规红线**：决策只能使用决策时服务端可见的信息：
+Session ID、轮次间隔、前缀复用、缓存压力等。不得使用未来请求、隐藏测试集信息或“先知”式信号。
+
+## 2. 系统边界（待开题后确认）
 
 ```text
-AgentX Weka 原始轨迹
-        │  （记录来源 / 许可 / 脱敏）
-        ▼
-Trace Normalizer ──► Trace v0.1（sessions / turns / token ids / arrival / tool gap）
-        │                         │
-        │                         ├──► 统计与校验（kvsim validate / stats）
-        │                         │
-        │                         ▼
-        │                   Replay Scheduler（虚拟时钟 / 会话依赖）
-        │                         │
-        │                         ▼
-        │                   KV Simulator（page / prefix / policy）
-        │                         │
-        │                         ▼
-        │                   hit rate / eviction trace
-        │                         │
-        └──────────────►  真实 SGLang server 校准  ◄── same trace
-                                  │
-                                  ▼
-                         误差表 / 报告
+请求 / 回放（AgentX Weka 轨迹）
+            │
+            ▼
+       sgl-router  —— session_aware 路由 / 会话归属
+            │
+            ▼
+   SGLang 服务 + HiCache Linker Mode
+   ├── L1：GPU 显存中的 KV（热）
+   ├── L3：外部存储 / 远端 KV（冷）
+   └── sgl-kv-orchestrator：保留 / 换出 / 预取决策
+            ▲
+      策略配置与可观测信号
+            │
+    SGLang HiSim（离线先在 CPU 侧看编排效果）
 ```
 
-## 3. Trace 模型（v0.1）
+题面已有基础：
 
-顶层是 JSON 对象：
+- `sgl-router`（已有 `session_aware` 路由策略）；
+- SGLang Linker Mode：`--enable-unified-cache-external-linker`，加载方式支持 prefetch；
+- `sgl-kv-orchestrator`、SGLang HiSim；
+- 公开的 AgentX Weka 轨迹。
 
-```json
-{
-  "metadata": {
-    "schema_version": "0.1",
-    "source": "agentx-weka",
-    "model": "optional-model-id",
-    "created_at": "2027-01-31T00:00:00Z",
-    "license": "follows upsteam"
-  },
-  "conversations": [
-    {
-      "session_id": "session-0001",
-      "turns": [
-        {
-          "index": 0,
-          "arrival_time_ms": 0.0,
-          "tool_call_gap_ms": 0.0,
-          "prompt_token_ids": [1, 2, 3],
-          "output_token_ids": [4, 5],
-          "messages": [{"role": "user", "content": "..."}]
-        }
-      ]
-    }
-  ]
-}
-```
+## 3. 拟研究的策略维度（假设，不是承诺）
 
-设计约定：
+1. **保留**：刚结束的会话是否继续？轮次间隔是不是短？前缀是否高度复用？在 L1 压力下按预期复用概率与重建代价排序；
+2. **换出**：优先换出长时间不活跃、重建代价低、前缀共享少的会话；
+3. **预取**：只对“很可能马上回来”的会话做预算内的预取；L3 读取拥塞或 L1 紧张时降级或取消；
+4. **预算 / 背压**：限制同时预取的 token / KV 段数量，避免为一个请求把 L3 带宽吃光；
+5. **可解释日志**：每个决策记录输入信号、动作、预算用量，支持离线复算与评委审计。
 
-- `arrival_time_ms` 是请求到达回放器的时间；同一会话内必须非递减；
-- `tool_call_gap_ms` 记录上一轮结束到本轮到达之间由工具 / 环境造成的空闲（可显式给出，也可由时间戳推导）；
-- `prompt_token_ids` / `output_token_ids` 是校准用 token 序列；`messages` 用于与 benchmark 对齐及人工检查；
-- 格式演化通过 `metadata.schema_version` 管理；破坏性变更必须升 minor 并加迁移测试。
+实现时先读上游代码与接口，再由 Mentor 确认哪些决策能落在 `sgl-router`、哪些在
+`sgl-kv-orchestrator` / SGLang 中；不在本仓库重写一套 SGLang。
 
-> 注：v0.1 使用嵌套 `conversations → sessions → turns` 的显式会话结构，便于表达 session id 与轮次依赖。
-> SGLang 当前 `agentic_trace.py` 的输入是 `conversations: [[{messages, prompt_tokens}, ...], ...]`；
-> 后续会提供 `to_sglang()` 导出适配，并与 Mentor 确认官方扩展字段的最终形状。
+## 4. 实验与验收口径
 
-## 4. 模块边界
+- **数据**：公开 AgentX Weka 轨迹做闭环回放（上一轮返回后才发下一轮）。
+- **控制变量**：同一模型、同一缓存配额、同一负载。
+- **主基线**：启用 Linker Mode、关闭会话编排。
+- **指标**：
+  1. 续轮 TTFT（continuation turn time-to-first-token）；
+  2. 请求关键路径上的 L3 读取量；
+  3. 整体吞吐。
+- **阶段任务**：先跑通主基线闭环回放，产出三项基线数字。
+- **交付物**：SGLang fork、策略配置、可复现的对照实验报告；代码 Apache-2.0。
+- **消融**：逐项关闭会话信号 / 预取 / 逐出 / 压力反馈，确认收益来自哪里，不只看最佳一次运行。
 
-| 模块 | 职责 | v0.1 状态 |
+> 精确的延迟测量方式、TTFT 分位口径、L3 读取路径的界定、回放与真实 server 的配置细节，
+> 需要开题后与 Mentor 确认，不能提前写死。
+
+## 5. 交付形态（预计）
+
+- 上游 fork：SGLang（含所需 `sgl-router` / `sgl-kv-orchestrator` 改动）；
+- 策略配置、运行脚本、评测 / 回放脚本；
+- 对照实验报告（指标 + 原始日志 + 失败分析 + 计算条件）；
+- GitHub + 魔搭双向链接的说明与资产 Card。
+
+本仓库在审核通过后承担：实验索引、报告、可复现脚本、CI、双平台入口；
+实际策略实现将优先在对应上游 fork 中进行，并在本仓库记录 commit / 差异。
+
+## 6. 风险
+
+| 风险 | 说明 | 待审核通过后的动作 |
 |---|---|---|
-| `agentic_kvsim.trace` | dataclass、校验、加载、JSON 化 | 已实现 |
-| `agentic_kvsim.stats` | 会话 / 轮次 / token / gap 统计 | 已实现 |
-| `agentic_kvsim.cli` | `validate` / `stats` / `version` | 已实现 |
-| `agentic_kvsim.replay` | 虚拟时钟、会话依赖、闭环请求调度 | 计划中 |
-| `agentic_kvsim.cache` | page / prefix cache、LRU 及后续策略 | 计划中（LRU 优先） |
-| `agentic_kvsim.calibrate` | server 指标读取、逐组合误差表 | 计划中 |
-| `agentic_kvsim.export` | SGLang `agentic-trace` / 运行日志导出 | 计划中 |
+| 单人风险 | 题面建议 2–3 人、强烈不推荐 1 人 | 控制范围，先交阶段任务；及时与 Mentor 对齐 |
+| 上游复杂度 | rslib + Python、radix cache / linker mode 细节多 | 先读源码与文档，锁定上游 commit |
+| 真机资源 | 需要 GPU 服务与 L3 配置做对账 | 开题时确认可用资源与最小实验 |
+| 未来信息 | 会话预测不能变成“看答案” | 只使用决策时可见信号；日志与代码可审计 |
+| 指标噪声 | TTFT / 吞吐受并发与缓存状态影响 | 固定环境、多次重复、报告波动 |
 
-设计原则：纯 CPU、stdlib 优先；核心数据结构不依赖 GPU；策略以可插拔接口隔离；模块边界可单元测试。
+## 7. 明确不做的（审核期间）
 
-## 5. 命中率的定义（待与 Mentor 确认）
-
-计划同时报告三种口径，最终以官方与 `sglang:cache_hit_rate` 的对齐为准：
-
-1. 全 prompt token 的缓存复用比例：`reused_prompt_tokens / prompt_tokens`；
-2. 按请求平均的命中率；
-3. 按请求轮次加权的命中率。
-
-验收指标是在“策略 × 容量”组合上，对仿真与真实 server 的命中率之差的绝对值取平均。
-**必须逐组合检查最大值**，不能只看均值。误差报告同时保留原始计数，避免聚合掩盖偏差。
-
-## 6. 测试策略
-
-- 单元测试：trace 校验（缺字段 / 非法时间 / 重复 session）、统计、CLI 退出码；
-- 属性测试：同一 session 的到达时间非递减、输出不改变输入；
-- 金标测试：真实 server 录制的请求 / 命中数据 → 仿真输出误差上限（开题后建立）；
-- 离线 CI：不依赖 GPU / 网络；GPU 校准用独立的手动 workflow 或脚本，结果作为 artifact 入库；
-- 每个 bug 产生一个最小回归 case；公开 / 留出数据分离，不参与调参。
-
-## 7. 上游与许可
-
-- SGLang / HiSim：以 fork 或适配层方式扩展，遵循 Apache-2.0；
-- AgentX Weka trace：沿用原许可，新增部分必须脱敏、可再分发；
-- 本仓库新增代码 Apache-2.0；不得把未授权论文全文 / 图表或真实隐私写入公开仓库。
+- 不写策略实现、不创建 fork、不提交上游 PR；
+- 不使用比赛额度，不做 GPU 实验；
+- 不把 3.2 的 `agentic-kvsim` 代码当作本届作品（已移除）。

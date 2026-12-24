@@ -13,7 +13,7 @@ format:
 	ruff format .
 
 test:
-	pytest --cov=agentic_kvsim --cov-report=term-missing
+	pytest --cov=aiht2027_kv_orchestrator --cov-report=term-missing
 
 docs:
 	mkdocs serve
