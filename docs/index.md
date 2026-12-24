@@ -6,8 +6,8 @@
 > 回放器、离线仿真器与真实 server 校准在路线图中。
 
 - GitHub：<https://github.com/ListenJ/aiht2027-kvsim>
-- 魔搭模型仓库镜像：<https://modelscope.cn/models/dandelion154/aiht2027-kvsim>
 - 文档站：<https://listenj.github.io/aiht2027-kvsim/>
+- 魔搭模型仓库镜像：**待创建**（见 [基础设施状态](project/infrastructure-status.md)）
 
 ## 先读这三页
 

@@ -138,7 +138,7 @@
 
 - GitHub README / 项目主页 / 论文挂 **Open in ModelScope** 徽章与直达链接；
 - 魔搭模型卡 / 数据集卡 / 创空间反向关联 GitHub、论文、作者；
-- 徽章示例（把链接换成自己的 Hub 地址）：
+- 徽章示例（把链接换成自己的 Hub 地址；我们的 Hub 仓库创建后再启用）：
 
   ```markdown
   [![Open in ModelScope](https://img.shields.io/badge/ModelScope-aiht2027--kvsim-624aff?logo=modelscope&logoColor=white)](https://modelscope.cn/models/dandelion154/aiht2027-kvsim)
@@ -160,6 +160,6 @@
 | 每次提交跑 lint / type / test / build | `.github/workflows/ci.yml` | 已配置 |
 | 文档站构建并部署 GitHub Pages | `.github/workflows/docs.yml` | 已配置 |
 | 版本 tag 自动构建并创建 GitHub Release | `.github/workflows/release.yml` | 已配置 |
-| main 自动镜像到魔搭模型仓库 | `.github/workflows/modelscope-sync.yml` | 已配置；未配置可写权限的 `MODELSCOPE_TOKEN` secret 时优雅跳过 |
+| main 自动镜像到魔搭模型仓库 | `.github/workflows/modelscope-sync.yml` | 已配置；**待创建 Hub 仓库并配置可写 `MODELSCOPE_TOKEN`**，未配置时优雅跳过 |
 | 依赖更新 PR | `.github/dependabot.yml` | 已配置 |
 | ModelScope 数据集 / 创空间 | 由后续阶段创建并持续更新 | 待办 |

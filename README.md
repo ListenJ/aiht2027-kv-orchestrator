@@ -4,14 +4,16 @@
 [![Docs](https://github.com/ListenJ/aiht2027-kvsim/actions/workflows/docs.yml/badge.svg?branch=main)](https://listenj.github.io/aiht2027-kvsim/)
 [![Release](https://github.com/ListenJ/aiht2027-kvsim/actions/workflows/release.yml/badge.svg)](https://github.com/ListenJ/aiht2027-kvsim/releases)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Open in ModelScope](https://img.shields.io/badge/ModelScope-aiht2027--kvsim-624aff?logo=modelscope&logoColor=white)](https://modelscope.cn/models/dandelion154/aiht2027-kvsim)
 
 > **魔搭 AI 公开赛 2027 · 课题 3.2** — Agentic 负载的 trace 集、闭环回放器与离线 KV Cache 仿真器。
 > 状态：**Bootstrap（2026-12-24）**。仓库 / CI/CD / trace v0.1 已落地；回放器、仿真器与真实 server 校准在路线图中。
 
 **文档站**：<https://listenj.github.io/aiht2027-kvsim/> ·
-**魔搭镜像**：<https://modelscope.cn/models/dandelion154/aiht2027-kvsim> ·
 **赛事官网**：<https://modelscope.cn/active/AIHT2027>
+
+> 魔搭镜像仓库 `dandelion154/aiht2027-kvsim` 尚待创建：本机现有魔搭令牌无仓库创建权限；
+> 在网页登录创建仓库并加入可写 `MODELSCOPE_TOKEN` secret 后，`ModelScope Sync` 会自动镜像到 `master`。
+> 详见 [基础设施状态](docs/project/infrastructure-status.md)。
 
 ## 我们在做什么
 

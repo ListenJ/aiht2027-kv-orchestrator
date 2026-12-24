@@ -43,6 +43,7 @@ nav:
       - 3.2 初步提案: project/proposal-3.2.md
       - 技术架构: project/architecture.md
       - 路线图: project/roadmap.md
+      - 基础设施状态: project/infrastructure-status.md
       - 团队分工: team/roles.md
       - 报名信息模板: team/registration-form-template.md
 

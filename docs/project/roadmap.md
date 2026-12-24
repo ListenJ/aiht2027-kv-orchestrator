@@ -7,7 +7,8 @@
 
 - [x] 完成官网 / 赛事页 / 报名表 / QA / 参赛指南 / 26 道课题页调研
 - [x] 形成主选 3.2 + 备选 3.5 的选型建议（待团队确认）
-- [x] 建立 GitHub 仓库 + 魔搭模型仓库镜像
+- [x] 建立 GitHub 仓库
+- [ ] 创建魔搭模型仓库镜像并配置可写 `MODELSCOPE_TOKEN`（现有令牌只读；见 [基础设施状态](infrastructure-status.md)）
 - [x] CI（lint / type / test / build / docs）、文档 Pages、tag Release、魔搭同步 workflow
 - [x] trace v0.1 的校验 / 统计 / CLI 与测试
 - [ ] 团队最终确认课题；所有成员完成个人报名并组队

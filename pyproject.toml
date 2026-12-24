@@ -47,7 +47,6 @@ Homepage = "https://listenj.github.io/aiht2027-kvsim/"
 Documentation = "https://listenj.github.io/aiht2027-kvsim/"
 Repository = "https://github.com/ListenJ/aiht2027-kvsim"
 Issues = "https://github.com/ListenJ/aiht2027-kvsim/issues"
-ModelScope = "https://modelscope.cn/models/dandelion154/aiht2027-kvsim"
 
 [tool.hatch.version]
 path = "src/agentic_kvsim/_version.py"
