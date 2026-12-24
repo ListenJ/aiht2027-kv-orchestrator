@@ -1,0 +1,60 @@
+site_name: Agentic KV-Sim
+site_description: AIHT 2027 Track 3.2 — agentic traces, replay and offline KV-cache simulation
+site_url: https://listenj.github.io/aiht2027-kvsim/
+repo_url: https://github.com/ListenJ/aiht2027-kvsim
+repo_name: ListenJ/aiht2027-kvsim
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - content.action.edit
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色主题
+    - scheme: slate
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色主题
+
+nav:
+  - 首页: index.md
+  - 赛事研究:
+      - 赛事总览: competition/overview.md
+      - 26 道课题速览: competition/tracks.md
+      - 提交通道与清单: competition/submission.md
+      - 可用资源地图: competition/resources.md
+      - 来源与核验: competition/sources.md
+  - 项目:
+      - 选型 ADR：3.2: adr/0001-track-3.2.md
+      - 3.2 初步提案: project/proposal-3.2.md
+      - 技术架构: project/architecture.md
+      - 路线图: project/roadmap.md
+      - 团队分工: team/roles.md
+      - 报名信息模板: team/registration-form-template.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true

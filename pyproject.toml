@@ -1,0 +1,108 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentic-kvsim"
+dynamic = ["version"]
+description = "Agentic trace, replay and offline KV-cache simulation for AIHT 2027 Track 3.2"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "AIHT 2027 Team" }]
+keywords = ["agentic", "kv-cache", "llm-serving", "simulation", "sglang", "aiht2027"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2.2",
+  "mypy>=1.14",
+  "pre-commit>=4.0",
+  "pytest>=8.3",
+  "pytest-cov>=5.0",
+  "ruff>=0.9",
+  "twine>=6.1",
+]
+docs = [
+  "mkdocs>=1.6.1",
+  "mkdocs-material>=9.5.44",
+  "pymdown-extensions>=10.14",
+]
+
+[project.scripts]
+kvsim = "agentic_kvsim.cli:main"
+
+[project.urls]
+Homepage = "https://listenj.github.io/aiht2027-kvsim/"
+Documentation = "https://listenj.github.io/aiht2027-kvsim/"
+Repository = "https://github.com/ListenJ/aiht2027-kvsim"
+Issues = "https://github.com/ListenJ/aiht2027-kvsim/issues"
+ModelScope = "https://modelscope.cn/models/dandelion154/aiht2027-kvsim"
+
+[tool.hatch.version]
+path = "src/agentic_kvsim/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_kvsim"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/docs",
+  "/README.md",
+  "/LICENSE",
+  "/CHANGELOG.md",
+  "/CONTRIBUTING.md",
+  "/SECURITY.md",
+  "/mkdocs.yml",
+  "/pyproject.toml",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["research", "site", "build", "dist", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "PTH", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+files = ["src"]
+exclude = "research"
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["agentic_kvsim"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = [
+  "pragma: no cover",
+  "if __name__ == .__main__.:",
+]

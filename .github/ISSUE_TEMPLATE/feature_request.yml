@@ -1,0 +1,28 @@
+name: Feature / experiment
+description: 提议一项功能、实验或数据合作
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 背景与目标
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 方案 / 假设
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 如何验收
+      description: 对应哪条题面指标？
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: 子任务
